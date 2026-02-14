@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ragha ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fecfef);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container {
+    background: rgba(255,255,255,0.95);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    display: none;
+    animation: fadeIn 1s ease-in-out;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.container.active { display: block; }
+
+h1, h2 { color: #d81b60; }
+p { color: #333; }
+
+input {
+    padding: 10px;
+    width: 80%;
+    border-radius: 8px;
+    border: 2px solid #ff9a9e;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+button {
+    background: #ff4757;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background: #ff6b81;
+}
+
+.btn-no {
+    position: absolute;
+    background: gray;
+}
+
+.buttons-wrapper {
+    position: relative;
+    height: 120px;
+}
+
+.error {
+    color: red;
+    display: none;
+}
+
+.gallery img {
+    width: 100%;
+    border-radius: 12px;
+    margin: 10px 0;
+}
+
+/* Heart */
+.heart {
+    width: 50px;
+    height: 50px;
+    background: red;
+    position: relative;
+    transform: rotate(-45deg);
+    margin: 20px auto;
+    animation: beat 1s infinite;
+}
+.heart:before,
+.heart:after {
+    content: "";
+    width: 50px;
+    height: 50px;
+    background: red;
+    border-radius: 50%;
+    position: absolute;
+}
+.heart:before { top: -25px; left: 0; }
+.heart:after { left: 25px; top: 0; }
+
+@keyframes beat {
+    0%,100% { transform: scale(1) rotate(-45deg); }
+    50% { transform: scale(1.2) rotate(-45deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bg-music" loop>
+    <source src="Yedemaina Sakhi (PenduJatt.Com.Se).mp3" type="audio/mpeg">
+</audio>
+
+<!-- Screen 1 -->
+<div id="screen1" class="container active">
+    <h1>🔒 A Secret for Ragha</h1>
+    <p>Name of your Favorite Song?</p>
+    <input type="text" id="password" placeholder="Enter song name...">
+    <p id="error" class="error">Wrong answer my love 💔</p>
+    <button onclick="checkPassword()">Unlock</button>
+</div>
+
+<!-- Screen 2 -->
+<div id="screen2" class="container">
+    <h1>Hey Ragha ❤️</h1>
+    <p>Will you be my Valentine?</p>
+    <div class="buttons-wrapper">
+        <button onclick="nextScreen(3)">YES 😍</button>
+        <button id="no1" class="btn-no" onmouseover="moveButton('no1')">NO 😢</button>
+    </div>
+</div>
+
+<!-- Screen 3 -->
+<div id="screen3" class="container">
+    <img src="7.jpg" width="200">
+    <h2>Do you love me?</h2>
+    <div class="buttons-wrapper">
+        <button onclick="nextScreen(4)">Yes ❤️</button>
+        <button id="no2" class="btn-no" onmouseover="moveButton('no2')">No</button>
+    </div>
+</div>
+
+<!-- Screen 4 -->
+<div id="screen4" class="container">
+    <video src="Yedemaina Sakhi (PenduJatt.Com.Se)" autoplay loop muted width="250"></video>
+    <h2>I knew it 🥰</h2>
+    <div class="heart"></div>
+    <button onclick="nextScreen(5)">Continue ✨</button>
+</div>
+
+<!-- Screen 5 -->
+<div id="screen5" class="container">
+    <h1>Will you be my SAKHI✨❤️..?? 
+We'll go to tirupati Together❤️.</h1>
+    <p>My heart is overflowing with love, my eyes shine when I see you.</p>
+    <p><i>"Jaladhi jalamulni laalinchu meghame..."</i></p>
+    <p><b>Yours forever Sahka. ❤️</b></p>
+    <button onclick="nextScreen(6)">See Our Memories 📸</button>
+</div>
+
+<!-- Screen 6 -->
+<div id="screen6" class="container">
+    <h1>My Favorite Views ❤️</h1>
+    <div class="gallery">
+        <img src="1.jpg">
+        <img src="2.jpg">
+        <img src="3.jpg">
+        <img src="4.jpg">
+        <img src="5.jpg">
+    </div>
+</div>
+
+<script>
+
+function checkPassword() {
+    const pwd = document.getElementById("password").value.toLowerCase().trim();
+    const error = document.getElementById("error");
+    const music = document.getElementById("bg-music");
+
+    if (pwd === "neeli meghamulalo") {
+        error.style.display = "none";
+        music.volume = 0.4;
+        music.play();
+        nextScreen(2);
+    } else {
+        error.style.display = "block";
+    }
+}
+
+function nextScreen(num) {
+    document.querySelectorAll(".container").forEach(c => c.classList.remove("active"));
+    document.getElementById("screen"+num).classList.add("active");
+}
+
+function moveButton(id) {
+    const btn = document.getElementById(id);
+    const x = Math.floor(Math.random() * 200);
+    const y = Math.floor(Math.random() * 80);
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+</script>
+
+</body>
+</html>
